@@ -66,6 +66,7 @@ const ENTITIES = [
   { id: 'northcom', t: 'org', n: '북부사령부', e: 'NORTHCOM', a: ['=NORTHCOM', '=USNORTHCOM', '북부사령부', 'Northern Command'], p: { cat: '통합전투사령부', country: 'us', parent: 'dod' } },
   { id: 'autowarcom', t: 'org', n: '자율전투사령부(AUTOWARCOM)', e: 'Autonomous Warfare Command', a: ['=AUTOWARCOM', 'Autonomous Warfare Command', '자율전투사령부'], p: { cat: '통합전투사령부(창설 예정)', country: 'us', parent: 'dod' } },
   { id: 'arcyber', t: 'org', n: '육군 사이버사령부', e: 'ARCYBER', a: ['=ARCYBER', 'Army Cyber', '육군 사이버사령부'], p: { cat: '군종 예하', country: 'us', parent: 'army' } },
+  { id: 'afgsc', t: 'org', n: '공군 지구권타격사령부(AFGSC)', e: 'Air Force Global Strike Command', a: ['=AFGSC', 'Global Strike Command', '지구권타격사령부'], p: { cat: '군종 예하', country: 'us', parent: 'usaf' } },
   { id: 'devcom', t: 'org', n: '육군 전투역량개발사령부(DEVCOM)', e: 'DEVCOM', a: ['=DEVCOM', '전투역량개발사령부', '전투능력개발사령부'], p: { cat: '군종 예하', country: 'us', parent: 'army' } },
   { id: 'usarpac', t: 'org', n: '육군 태평양사령부(USARPAC)', e: 'U.S. Army Pacific', a: ['=USARPAC', 'U.S. Army Pacific', '육군 태평양사령부'], p: { cat: '군종 예하', country: 'us', parent: 'army' } },
   { id: 'atec', t: 'org', n: '육군 시험평가사령부(ATEC)', e: 'Army Test and Evaluation Command', a: ['=ATEC', 'Army Test and Evaluation Command', '시험평가사령부'], p: { cat: '군종 예하', country: 'us', parent: 'army' } },
@@ -122,6 +123,8 @@ const ENTITIES = [
   { id: 'ssa', t: 'org', n: '사회보장국(SSA)', e: 'SSA', a: ['=SSA', '사회보장국', '사회보장청'], p: { cat: '연방 민간기관', country: 'us' } },
   { id: 'treasury', t: 'org', n: '재무부', e: 'Department of the Treasury', a: ['Treasury', '재무부'], p: { cat: '연방 민간기관', country: 'us' } },
   { id: 'nasa', t: 'org', n: 'NASA', e: 'NASA', a: ['=NASA'], p: { cat: '연방 민간기관', country: 'us' } },
+  { id: 'sec', t: 'org', n: '증권거래위원회(SEC)', e: 'Securities and Exchange Commission', a: ['Securities and Exchange Commission', '증권거래위원회', R('(?<![A-Za-z])SEC(?:\\x27s|\\u2019s)?(?![A-Za-z])')], p: { cat: '연방 민간기관', country: 'us' } },
+  { id: 'fema', t: 'org', n: '연방재난관리청(FEMA)', e: 'FEMA', a: ['=FEMA', '연방재난관리청'], p: { cat: '연방 민간기관', country: 'us', parent: 'dhs' } },
   { id: 'cms', t: 'org', n: '건강보험서비스청(CMS)', e: 'Centers for Medicare & Medicaid Services', a: ['=CMS', 'Centers for Medicare', '건강보험서비스청', '메디케어·메디케이드서비스센터'], p: { cat: '연방 민간기관', country: 'us', parent: 'hhs' } },
   { id: 'nsf', t: 'org', n: '국립과학재단(NSF)', e: 'National Science Foundation', a: ['=NSF', 'National Science Foundation', '국립과학재단'], p: { cat: '연방 민간기관', country: 'us' } },
   { id: 'nara', t: 'org', n: '국가기록원(NARA)', e: 'NARA', a: ['=NARA', '국가기록원', '국가기록청'], p: { cat: '연방 민간기관', country: 'us' } },
@@ -146,6 +149,8 @@ const ENTITIES = [
   { id: 'csis', t: 'org', n: 'CSIS', e: 'CSIS', a: ['=CSIS', '전략국제문제연구소'], p: { cat: '연구기관·싱크탱크', country: 'us' } },
   { id: 'cnas', t: 'org', n: 'CNAS', e: 'Center for a New American Security', a: ['=CNAS', '신미국안보센터'], p: { cat: '연구기관·싱크탱크', country: 'us' } },
   { id: 'heritage', t: 'org', n: '헤리티지재단', e: 'Heritage Foundation', a: ['Heritage Foundation', '헤리티지재단', '헤리티지 재단'], p: { cat: '연구기관·싱크탱크', country: 'us' } },
+  { id: 'ncsc', t: 'org', n: '영국 국립사이버보안센터(NCSC)', e: 'National Cyber Security Centre', a: ['=NCSC', 'National Cyber Security Centre', '국립사이버보안센터'], p: { cat: '외국 국방 기관', country: 'uk' } },
+  { id: 'vals', t: 'org', n: 'Vals AI', e: 'Vals AI', a: ['Vals AI'], p: { cat: '연구기관·싱크탱크', country: 'us' } },
   { id: 'metr', t: 'org', n: 'METR', e: 'METR', a: ['=METR'], p: { cat: '연구기관·싱크탱크', country: 'us' } },
   { id: 'brookings', t: 'org', n: '브루킹스 연구소', e: 'Brookings Institution', a: ['Brookings', '브루킹스'], p: { cat: '연구기관·싱크탱크', country: 'us' } },
   { id: 'cfr', t: 'org', n: '미국외교협회(CFR)', e: 'Council on Foreign Relations', a: ['Council on Foreign Relations', '외교협회'], p: { cat: '연구기관·싱크탱크', country: 'us' } },
@@ -191,6 +196,8 @@ const ENTITIES = [
   { id: 'boeing', t: 'company', n: 'Boeing', e: 'Boeing', a: ['Boeing', '보잉'], p: { cat: '전통 방산', country: 'us' } },
   { id: 'rtx', t: 'company', n: 'RTX(Raytheon)', e: 'RTX', a: ['=RTX', 'Raytheon', '레이시온', 'Collins Aerospace', '콜린스 에어로스페이스'], p: { cat: '전통 방산', country: 'us' } },
   { id: 'gd', t: 'company', n: 'General Dynamics', e: 'General Dynamics', a: ['General Dynamics', '제너럴 다이내믹스', '=GDIT'], p: { cat: '전통 방산', country: 'us' } },
+  { id: 'virtualitics', t: 'company', n: 'Virtualitics', e: 'Virtualitics', a: ['Virtualitics', '버추얼리틱스'], p: { cat: '방산 테크', country: 'us' } },
+  { id: 'doubleword', t: 'company', n: 'Doubleword', e: 'Doubleword', a: ['Doubleword'], p: { cat: 'AI 데이터·플랫폼', country: 'uk' } },
   { id: 'saic', t: 'company', n: 'SAIC', e: 'SAIC', a: ['=SAIC'], p: { cat: 'IT 서비스', country: 'us' } },
   { id: 'arondite', t: 'company', n: 'Arondite', e: 'Arondite', a: ['Arondite', '아론다이트'], p: { cat: '방산 테크', country: 'uk' } },
   { id: 'sakana', t: 'company', n: 'Sakana AI', e: 'Sakana AI', a: ['Sakana AI', '사카나 AI', '사카나AI'], p: { cat: '프론티어 AI 랩', country: 'jp' } },
@@ -264,6 +271,11 @@ const ENTITIES = [
   { id: 'jwcc', t: 'program', n: 'JWCC(합동전투클라우드)', e: 'Joint Warfighting Cloud Capability', a: ['=JWCC', 'Joint Warfighting Cloud', 'Joint Warfighter Cloud'], p: { cat: '클라우드 계약', op: ['disa'], ctr: ['amazon', 'microsoft', 'google', 'oracle'] } },
   { id: 'goldendome', t: 'program', n: 'Golden Dome', e: 'Golden Dome', a: ['Golden Dome', '골든 돔', '골든돔'], p: { cat: '미사일 방어', op: ['dod', 'ussf'] } },
   { id: 'replicator', t: 'program', n: 'Replicator', e: 'Replicator', a: ['Replicator', '리플리케이터'], p: { cat: '자율무기 대량배치', op: ['diu'] } },
+  { id: 'acme', t: 'program', n: 'ACME(AI 비밀분류)', e: 'Automated Classification Management Environment', a: ['=ACME', 'Automated Classification Management'], p: { cat: 'AI 비밀분류 시스템', op: ['usaf', 'dod'] } },
+  { id: 'amsp', t: 'program', n: 'A-MSP(AI 탄약고 적재 계획)', e: 'Automated Master Storage Plan', a: ['A-MSP'], p: { cat: '군수 AI', op: ['usaf'], ctr: ['virtualitics'] } },
+  { id: 'iris2', t: 'program', n: 'IRIS²(EU 위성망)', e: 'IRIS²', a: ['IRIS²', 'IRIS2'], p: { cat: '위성 통신망', op: ['eu'] } },
+  { id: 'starlift', t: 'program', n: 'STARLIFT(NATO 신속 위성 발사)', e: 'STARLIFT', a: ['=STARLIFT'], p: { cat: '위성 발사 협력', op: ['nato'] } },
+  { id: 'countershift', t: 'program', n: 'FBI 카운터시프트', e: 'Countershift', a: ['Countershift', '카운터시프트'], p: { cat: '사이버 방어 캠페인', op: ['fbi'] } },
   { id: 'odin', t: 'program', n: '오딘(Odin) 전장계획 앱', e: 'Odin', a: [R('(?<![A-Za-z])Odin(?![A-Za-z])'), '오딘'], p: { cat: '전술 작전계획 앱', op: ['devcom'] } },
   { id: 'cloudone', t: 'program', n: '클라우드 원(Cloud One)', e: 'Cloud One', a: ['Cloud One', '클라우드 원'], p: { cat: '클라우드 플랫폼', op: ['usaf'], ctr: ['leidos', 'saic'] } },
   { id: 'clarity', t: 'program', n: '헬싱 클래리티(Clarity)', e: 'Helsing Clarity', a: [R('(?<![A-Za-z])Clarity(?![A-Za-z])'), '클래리티'], p: { cat: '지휘통제 소프트웨어', ctr: ['helsing'] } },
@@ -370,6 +382,9 @@ const ENTITIES = [
   { id: 'p_arrington', t: 'person', n: '케이티 애링턴', e: 'Katie Arrington', a: ['Arrington', '애링턴'], p: { role: '전 국방부 CISO', aff: 'dod' } },
   { id: 'p_kosiba', t: 'person', n: '팀 코시바', e: 'Tim Kosiba', a: ['Kosiba', '코시바'], p: { role: 'NSA 부국장', aff: 'nsa' } },
   { id: 'p_kratsios', t: 'person', n: '마이클 크라치오스', e: 'Michael Kratsios', a: ['Kratsios', '크라치오스', '크라시오스'], p: { role: 'OSTP 실장', aff: 'ostp' } },
+  { id: 'p_west', t: 'person', n: '오언 웨스트', e: 'Owen West', a: ['Owen West', '오언 웨스트'], p: { role: '프로젝트 아쟁쿠르 CEO', aff: 'dod' } },
+  { id: 'p_huang', t: 'person', n: '젠슨 황', e: 'Jensen Huang', a: ['Jensen Huang', '젠슨 황', '젠슨황'], p: { role: 'NVIDIA CEO', affc: 'nvidia' } },
+  { id: 'p_bedford', t: 'person', n: '브라이언 베드포드', e: 'Bryan Bedford', a: ['Bryan Bedford', '베드포드'], p: { role: 'FAA 청장', aff: 'faa' } },
   { id: 'p_chaillan', t: 'person', n: '니콜라스 샤일란', e: 'Nicolas Chaillan', a: ['Chaillan', '샤일란'], p: { role: '전 공군 최고소프트웨어책임자', aff: 'usaf' } },
   { id: 'p_toti', t: 'person', n: '윌리엄 토티', e: 'William Toti', a: ['Toti', '토티'], p: { role: '해군차관 지명자', aff: 'navy' } },
   { id: 'p_gottheimer', t: 'person', n: '조시 고트하이머', e: 'Josh Gottheimer', a: ['Gottheimer', '고트하이머'], p: { role: '하원의원(민주·뉴저지)', aff: 'congress' } },
@@ -433,7 +448,7 @@ const SRC_CAT = {
   '블로그·뉴스레터': ['Steve Blank Blog', 'DIIE Substack', 'UnHerd'],
 };
 
-const DICT = { VERSION: '2026-11-28', ENTITIES, SRC_NORM, SRC_CAT };
+const DICT = { VERSION: '2026-12-05', ENTITIES, SRC_NORM, SRC_CAT };
 if (typeof module !== 'undefined' && module.exports) module.exports = DICT;
 else root.ONTOLOGY_DICT = DICT;
 })(typeof window !== 'undefined' ? window : globalThis);
