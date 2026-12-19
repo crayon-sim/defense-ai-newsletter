@@ -127,6 +127,8 @@ const ENTITIES = [
   { id: 'ssa', t: 'org', n: '사회보장국(SSA)', e: 'SSA', a: ['=SSA', '사회보장국', '사회보장청'], p: { cat: '연방 민간기관', country: 'us' } },
   { id: 'treasury', t: 'org', n: '재무부', e: 'Department of the Treasury', a: ['Treasury', '재무부'], p: { cat: '연방 민간기관', country: 'us' } },
   { id: 'nasa', t: 'org', n: 'NASA', e: 'NASA', a: ['=NASA'], p: { cat: '연방 민간기관', country: 'us' } },
+  { id: 'dol', t: 'org', n: '노동부(DOL)', e: 'Department of Labor', a: ['Department of Labor', 'Labor Department', R('(?<![가-힣])노동부')], p: { cat: '연방 민간기관', country: 'us' } },
+  { id: 'nih', t: 'org', n: '국립보건원(NIH)', e: 'National Institutes of Health', a: ['=NIH', 'National Institutes of Health', '국립보건원'], p: { cat: '연방 민간기관', country: 'us', parent: 'hhs' } },
   { id: 'sec', t: 'org', n: '증권거래위원회(SEC)', e: 'Securities and Exchange Commission', a: ['Securities and Exchange Commission', '증권거래위원회', R('(?<![A-Za-z])SEC(?:\\x27s|\\u2019s)?(?![A-Za-z])')], p: { cat: '연방 민간기관', country: 'us' } },
   { id: 'fema', t: 'org', n: '연방재난관리청(FEMA)', e: 'FEMA', a: ['=FEMA', '연방재난관리청'], p: { cat: '연방 민간기관', country: 'us', parent: 'dhs' } },
   { id: 'cms', t: 'org', n: '건강보험서비스청(CMS)', e: 'Centers for Medicare & Medicaid Services', a: ['=CMS', 'Centers for Medicare', '건강보험서비스청', '메디케어·메디케이드서비스센터'], p: { cat: '연방 민간기관', country: 'us', parent: 'hhs' } },
@@ -153,6 +155,7 @@ const ENTITIES = [
   { id: 'csis', t: 'org', n: 'CSIS', e: 'CSIS', a: ['=CSIS', '전략국제문제연구소'], p: { cat: '연구기관·싱크탱크', country: 'us' } },
   { id: 'cnas', t: 'org', n: 'CNAS', e: 'Center for a New American Security', a: ['=CNAS', '신미국안보센터'], p: { cat: '연구기관·싱크탱크', country: 'us' } },
   { id: 'heritage', t: 'org', n: '헤리티지재단', e: 'Heritage Foundation', a: ['Heritage Foundation', '헤리티지재단', '헤리티지 재단'], p: { cat: '연구기관·싱크탱크', country: 'us' } },
+  { id: 'cset', t: 'org', n: 'CSET(조지타운대 안보신흥기술센터)', e: 'Center for Security and Emerging Technology', a: ['=CSET', 'Center for Security and Emerging Technology', '안보신흥기술센터'], p: { cat: '연구기관·싱크탱크', country: 'us' } },
   { id: 'ukaisi', t: 'org', n: '영국 AI 보안연구소(AISI)', e: 'UK AI Security Institute', a: ['=AISI', 'AI Security Institute', 'AI 보안연구소', 'AI Safety Institute'], p: { cat: '외국 국방 기관', country: 'uk' } },
   { id: 'ncsc', t: 'org', n: '영국 국립사이버보안센터(NCSC)', e: 'National Cyber Security Centre', a: ['=NCSC', 'National Cyber Security Centre', '국립사이버보안센터'], p: { cat: '외국 국방 기관', country: 'uk' } },
   { id: 'vals', t: 'org', n: 'Vals AI', e: 'Vals AI', a: ['Vals AI'], p: { cat: '연구기관·싱크탱크', country: 'us' } },
@@ -201,6 +204,8 @@ const ENTITIES = [
   { id: 'boeing', t: 'company', n: 'Boeing', e: 'Boeing', a: ['Boeing', '보잉'], p: { cat: '전통 방산', country: 'us' } },
   { id: 'rtx', t: 'company', n: 'RTX(Raytheon)', e: 'RTX', a: ['=RTX', 'Raytheon', '레이시온', 'Collins Aerospace', '콜린스 에어로스페이스'], p: { cat: '전통 방산', country: 'us' } },
   { id: 'gd', t: 'company', n: 'General Dynamics', e: 'General Dynamics', a: ['General Dynamics', '제너럴 다이내믹스', '=GDIT'], p: { cat: '전통 방산', country: 'us' } },
+  { id: 'carnegierobotics', t: 'company', n: 'Carnegie Robotics', e: 'Carnegie Robotics', a: ['Carnegie Robotics', '카네기 로보틱스'], p: { cat: '방산 테크', country: 'us' } },
+  { id: 'appian', t: 'company', n: 'Appian', e: 'Appian', a: ['Appian'], p: { cat: '엔터프라이즈 SW', country: 'us' } },
   { id: 'havoc', t: 'company', n: 'Havoc AI', e: 'Havoc AI', a: [R('(?<![A-Za-z])Havoc(?![A-Za-z])')], p: { cat: '방산 테크', country: 'us' } },
   { id: 'snowflake', t: 'company', n: 'Snowflake', e: 'Snowflake', a: ['Snowflake', '스노우플레이크'], p: { cat: 'AI 데이터·플랫폼', country: 'us' } },
   { id: 'virtualitics', t: 'company', n: 'Virtualitics', e: 'Virtualitics', a: ['Virtualitics', '버추얼리틱스'], p: { cat: '방산 테크', country: 'us' } },
@@ -263,6 +268,10 @@ const ENTITIES = [
   { id: 'mq9', t: 'program', n: 'MQ-9 Reaper', e: 'MQ-9 Reaper', a: [R('(?<![A-Za-z0-9])MQ-9'), '=Reaper', '리퍼'], p: { cat: '무인기 플랫폼', op: ['usaf'], ctr: ['ga'] } },
   { id: 'f35', t: 'program', n: 'F-35', e: 'F-35', a: [R('(?<![A-Za-z0-9])F-35')], p: { cat: '유인 전투기', op: ['usaf'], ctr: ['lockheed'] } },
   { id: 'f47', t: 'program', n: 'F-47', e: 'F-47', a: [R('(?<![A-Za-z0-9])F-47')], p: { cat: '6세대 전투기', op: ['usaf'], ctr: ['boeing'] } },
+  { id: 'f15', t: 'program', n: 'F-15', e: 'F-15', a: [R('(?<![A-Za-z0-9])F-15')], p: { cat: '유인 전투기', op: ['usaf'], ctr: ['boeing'] } },
+  { id: 'f16', t: 'program', n: 'F-16', e: 'F-16', a: [R('(?<![A-Za-z0-9])F-16')], p: { cat: '유인 전투기', op: ['usaf'], ctr: ['lockheed'] } },
+  { id: 'atvs', t: 'program', n: 'ATV-S(자율주행 수송차량)', e: 'Autonomous Transport Vehicle System', a: ['ATV-S'], p: { cat: '자율 군수차량', op: ['army'], ctr: ['carnegierobotics'] } },
+  { id: 'quadstar', t: 'program', n: 'QuadStar(차세대 단거리 요격미사일)', e: 'QuadStar / NGSRI', a: ['QuadStar', '쿼드스타', '=NGSRI'], p: { cat: '단거리 요격미사일', op: ['army'], ctr: ['lockheed'] } },
   { id: 'faxx', t: 'program', n: 'F/A-XX', e: 'F/A-XX', a: [R('(?<![A-Za-z0-9])F/?A-XX')], p: { cat: '6세대 함재기', op: ['navy'], ctr: ['boeing'] } },
   { id: 'nmesis', t: 'program', n: 'NMESIS', e: 'Navy-Marine Expeditionary Ship Interdiction System', a: ['=NMESIS'], p: { cat: '무인 대함 미사일', op: ['usmc'] } },
   { id: 'goldenfleet', t: 'program', n: '골든 플릿(Golden Fleet)', e: 'Golden Fleet', a: ['Golden Fleet', '골든 플릿'], p: { cat: '함대 구상', op: ['navy'] } },
@@ -278,6 +287,8 @@ const ENTITIES = [
   { id: 'jwcc', t: 'program', n: 'JWCC(합동전투클라우드)', e: 'Joint Warfighting Cloud Capability', a: ['=JWCC', 'Joint Warfighting Cloud', 'Joint Warfighter Cloud'], p: { cat: '클라우드 계약', op: ['disa'], ctr: ['amazon', 'microsoft', 'google', 'oracle'] } },
   { id: 'goldendome', t: 'program', n: 'Golden Dome', e: 'Golden Dome', a: ['Golden Dome', '골든 돔', '골든돔'], p: { cat: '미사일 방어', op: ['dod', 'ussf'] } },
   { id: 'replicator', t: 'program', n: 'Replicator', e: 'Replicator', a: ['Replicator', '리플리케이터'], p: { cat: '자율무기 대량배치', op: ['diu'] } },
+  { id: 'hawk', t: 'program', n: 'HAWK 개발단', e: 'HAWK Dev Group', a: ['HAWK Dev', '=HAWK'], p: { cat: '킬체인 개발 조직', op: ['dod'] } },
+  { id: 'tactmis', t: 'program', n: 'TACTMIS(AI 탄약 추적체계)', e: 'TACTMIS', a: ['=TACTMIS'], p: { cat: '군수 AI', op: ['army'], ctr: ['appian'] } },
   { id: 'hydra', t: 'program', n: '프로젝트 하이드라', e: 'Project Hydra', a: ['Project Hydra', '프로젝트 하이드라'], p: { cat: '우주 지상체계 통합', op: ['diu', 'ussf'], ctr: ['anduril', 'snowflake'] } },
   { id: 'pericles', t: 'program', n: '프로젝트 페리클레스', e: 'Project Pericles', a: ['Pericles', '페리클레스'], p: { cat: '궤도전 작전계획', op: ['spacecom'] } },
   { id: 'anubis', t: 'program', n: '아누비스(Anubis) 전자전 AI', e: 'Anubis', a: [R('(?<![A-Za-z])Anubis(?![A-Za-z])'), '아누비스'], p: { cat: '전자전 AI', op: ['usaf'] } },
@@ -337,6 +348,8 @@ const ENTITIES = [
   { id: 'eo', t: 'policy', n: '대통령 행정명령', e: 'Executive Orders', a: ['행정명령', 'Executive Order', R('(?<![A-Za-z/])EO(?![A-Za-z/])')], p: { kind: '행정명령', iss: 'wh' } },
   { id: 'aiactionplan', t: 'policy', n: 'AI Action Plan', e: "America's AI Action Plan", a: ['AI Action Plan', 'AI 행동계획', 'AI 액션 플랜', 'AI 액션플랜'], p: { kind: '국가 전략', iss: 'wh' } },
   { id: 'ombmemo', t: 'policy', n: 'OMB 메모 M-25-21/22', e: 'OMB M-25-21 / M-25-22', a: ['M-25-21', 'M-25-22'], p: { kind: '행정 지침', iss: 'omb' } },
+  { id: 'nspm19', t: 'policy', n: 'NSPM-19(사이버·노후 IT 현대화)', e: 'NSPM-19', a: ['NSPM-19'], p: { kind: '대통령각서', iss: 'wh' } },
+  { id: 'cisa2015', t: 'policy', n: '사이버보안 정보공유법(CISA 2015)', e: 'Cybersecurity Information Sharing Act of 2015', a: ['CISA 2015', '사이버보안 정보공유법', 'Cybersecurity Information Sharing Act'], p: { kind: '법률', iss: 'congress' } },
   { id: 'fitara', t: 'policy', n: 'FITARA(연방 IT 획득개혁법)', e: 'Federal IT Acquisition Reform Act', a: ['=FITARA'], p: { kind: '법률', iss: 'congress' } },
   { id: 'unbiasedai', t: 'policy', n: '편향 없는 AI(반워크 AI) 정책', e: 'Unbiased / anti-woke AI policy', a: ['woke AI', 'unbiased AI', R('(?<![가-힣])워크\\s?AI'), '편향 없는 AI'], p: { kind: '행정명령·지침', iss: 'wh' } },
   { id: 'exportctl', t: 'policy', n: 'AI 반도체 수출통제', e: 'Export controls', a: ['수출통제', '수출 통제', 'export control', 'export controls', '=ITAR'], p: { kind: '규제', iss: 'doc' } },
@@ -459,12 +472,12 @@ const SRC_CAT = {
   '국방 전문지': ['AFCEA Signal', 'Next Gen Defense', 'Defense One', 'Breaking Defense', 'Defense News', 'Air & Space Forces Magazine', 'DefenseScoop', 'The Defense Post', 'Military Times', 'C4ISRNET', 'Military AI', 'Army Times', 'Air Force Times', 'Army Technology', 'Defence Blog', 'The Aviationist', 'Flight Global', 'RealClearDefense', 'Small Wars Journal', 'SpaceNews'],
   '연방 IT·행정 전문지': ['InfoWorld', 'MeriTalk', 'Nextgov/FCW', 'Federal News Network', 'Government Executive', 'Washington Technology', 'FedScoop', 'GovTech', 'CIO.com', 'ISACA'],
   '정부·공식 발표': ['UK AISI', 'Congress.gov', 'DVIDS', 'U.S. Department of War', 'U.S. Air Force', 'U.S. Army', 'GOV.UK', 'UK Parliament', 'NIST', 'DIU', 'GSA 뉴스레터'],
-  '싱크탱크·연구기관': ['Brookings', 'CSIS', 'Council on Foreign Relations', 'NDU Press', 'IISS', 'Hudson Institute', 'SCSP', 'CMU SEI', 'CNAS', 'CEPA', 'HCSS', 'Finnish AI Region', 'Foreign Affairs'],
+  '싱크탱크·연구기관': ['CSET', 'Brookings', 'CSIS', 'Council on Foreign Relations', 'NDU Press', 'IISS', 'Hudson Institute', 'SCSP', 'CMU SEI', 'CNAS', 'CEPA', 'HCSS', 'Finnish AI Region', 'Foreign Affairs'],
   '기업·보도자료': ['Google Cloud Blog', 'Havoc AI', 'Anthropic', 'Palantir Blog', 'Lockheed Martin', 'GlobeNewswire', 'PR Newswire', 'Business Wire'],
   '블로그·뉴스레터': ['Steve Blank Blog', 'DIIE Substack', 'UnHerd'],
 };
 
-const DICT = { VERSION: '2026-12-12', ENTITIES, SRC_NORM, SRC_CAT };
+const DICT = { VERSION: '2026-12-19', ENTITIES, SRC_NORM, SRC_CAT };
 if (typeof module !== 'undefined' && module.exports) module.exports = DICT;
 else root.ONTOLOGY_DICT = DICT;
 })(typeof window !== 'undefined' ? window : globalThis);
